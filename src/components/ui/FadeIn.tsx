@@ -23,17 +23,30 @@ export const FadeIn = ({ children, delay = 0, className = "" }: FadeInProps) => 
   );
 };
 
-export const StaggerContainer = ({ children, className = "" }: { children: ReactNode; className?: string }) => {
+/**
+ * `immediate` renders the visible state during SSR instead of starting at opacity 0.
+ * Anything above the fold must use it: text that fades in from 0 is not painted until
+ * hydration finishes, so on a mid-range Android the Largest Contentful Paint is timed
+ * from the end of the animation, not the start of the page.
+ */
+interface StaggerProps {
+  children: ReactNode;
+  className?: string;
+  immediate?: boolean;
+}
+
+export const StaggerContainer = ({ children, className = "", immediate = false }: StaggerProps) => {
   return (
     <motion.div
-      initial="hidden"
-      whileInView="visible"
+      initial={immediate ? "visible" : "hidden"}
+      animate={immediate ? "visible" : undefined}
+      whileInView={immediate ? undefined : "visible"}
       viewport={{ once: true, margin: "-50px" }}
       variants={{
         hidden: {},
         visible: {
           transition: {
-            staggerChildren: 0.1
+            staggerChildren: immediate ? 0 : 0.1
           }
         }
       }}

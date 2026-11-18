@@ -6,6 +6,8 @@ import Speakers from "@/components/Speakers/Speakers";
 import Partners from "@/components/Partners/Partners";
 import Venue from "@/components/Venue/Venue";
 import Footer from "@/components/Footer/Footer";
+import JsonLd from "@/components/seo/JsonLd";
+import { SITE, NODE_ID, graph, webPageNode, seriesNode } from "@/lib/seo";
 import { getMasterConfig } from "@/lib/config-store";
 
 export default async function Home() {
@@ -25,6 +27,18 @@ export default async function Home() {
 
   return (
     <>
+      {/* The homepage is the series page. The 2026 edition lives at /2026 — one event, one URL. */}
+      <JsonLd
+        data={graph([
+          webPageNode({
+            path: "/",
+            name: SITE.title,
+            description: SITE.description,
+            mainEntityId: NODE_ID.series,
+          }),
+          seriesNode(),
+        ])}
+      />
       <main className="bg-mesh-network">
         <Hero initialData={heroData} />
         <Audience />

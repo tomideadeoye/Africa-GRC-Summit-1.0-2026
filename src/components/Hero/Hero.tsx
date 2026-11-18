@@ -4,7 +4,7 @@ import { MoveRight, ShieldCheck, ChevronDown, Calendar, MapPin } from "lucide-re
 import CredibilityStrip from "../CredibilityStrip/CredibilityStrip";
 import { FadeIn, StaggerContainer, StaggerItem } from "../ui/FadeIn";
 import { AuroraText } from "../ui/aurora-text";
-import { InteractiveGridPattern } from "../ui/interactive-grid-pattern";
+import GridBackdrop from "../ui/GridBackdrop";
 import type { HeroConfig } from "@/lib/config-store";
 
 type HeroProps = {
@@ -27,39 +27,43 @@ export default function Hero({ initialData }: HeroProps) {
     <section className="relative min-h-screen flex flex-col bg-[var(--brand-navy)] overflow-hidden">
       {/* Background Layer */}
       <div className="absolute inset-0 z-0 overflow-hidden">
-        {/* Interactive Grid Background */}
-        <InteractiveGridPattern 
-          className="absolute inset-0 h-full w-full opacity-60 [mask-image:radial-gradient(1000px_circle_at_center,white,transparent)]" 
-          width={24} 
-          height={24} 
-          squares={[100, 100]}
+        {/* CSS grid — no SVG nodes. Was squares={[100, 100]} = 10,000 <rect> nodes, 2400×2400,
+            1.66 MB of the document for decoration that is masked away from the edges. */}
+        <GridBackdrop
+          size={24}
+          className="absolute inset-0 h-full w-full opacity-60 [mask-image:radial-gradient(1000px_circle_at_center,white,transparent)]"
         />
         <div className="absolute inset-0 bg-gradient-to-b from-[var(--brand-navy)] via-transparent to-[var(--brand-navy)] opacity-40 pointer-events-none" />
       </div>
 
       <div className="flex-1 flex flex-col justify-center container px-5 md:px-6 mx-auto relative z-10 py-20 md:py-24 pointer-events-none h-full">
-        <StaggerContainer className="flex flex-col items-center md:items-start text-center md:text-left max-w-5xl w-full">
+        <StaggerContainer immediate className="flex flex-col items-center md:items-start text-center md:text-left max-w-5xl w-full">
 
           {/* Unified Identity Component */}
           <StaggerItem>
-            <div className="flex flex-col md:flex-row items-center md:items-start gap-4 sm:gap-5 md:gap-10 mb-10 md:mb-14 p-1 md:p-2 w-full">
+            {/* The page's single <h1>. It was previously three untagged spans, so the document
+                started at <h2> and Google had no primary heading to read. */}
+            <h1
+              aria-label="Africa GRC Summit 1.0 (2026)"
+              className="flex flex-col md:flex-row items-center md:items-start gap-4 sm:gap-5 md:gap-10 mb-10 md:mb-14 p-1 md:p-2 w-full"
+            >
               {/* Part 1: Logo Mark - Spans from AFRICA to divider line */}
-              <div className="flex items-stretch shrink-0 justify-center">
+              <span className="flex items-stretch shrink-0 justify-center">
                 <img 
                   src="/branding/logo-main.png" 
-                  alt="Africa GRC Logo Mark" 
+                  alt="Africa GRC Summit logo" 
                   className="h-24 sm:h-28 md:h-40 lg:h-48 w-auto object-contain"
                   style={{ imageRendering: '-webkit-optimize-contrast' }}
                 />
-              </div>
+              </span>
 
               {/* Part 2: Strategic Text Group */}
-              <div className="flex flex-col items-center md:items-start leading-none w-full max-w-[22ch] md:max-w-[24ch] lg:max-w-[26ch]">
+              <span className="flex flex-col items-center md:items-start leading-none w-full max-w-[22ch] md:max-w-[24ch] lg:max-w-[26ch]">
                 <span className="text-xl sm:text-2xl md:text-3xl lg:text-4xl font-bold text-white/50 tracking-[0.2em] md:tracking-[0.3em] block uppercase">
                   {hero.title.split(' ')[0]}
                 </span>
                 
-                <div className="flex items-end justify-center md:justify-start gap-1 sm:gap-2 md:gap-5 mt-2">
+                <span className="flex items-end justify-center md:justify-start gap-1 sm:gap-2 md:gap-5 mt-2">
                   <AuroraText 
                     className="text-[clamp(2rem,11vw,4rem)] md:text-7xl lg:text-8xl font-black tracking-tighter block uppercase py-1 md:py-2 whitespace-nowrap"
                     colors={["#ffd07e", "#ffffff", "#6dacca", "#ffd07e"]}
@@ -67,13 +71,13 @@ export default function Hero({ initialData }: HeroProps) {
                     GRC SUMMIT
                   </AuroraText>
                   <span className="text-[clamp(1.2rem,8vw,2.5rem)] md:text-5xl lg:text-6xl opacity-30 font-light italic tracking-[0.12em] md:tracking-[0.2em] text-white pb-1 md:pb-2 whitespace-nowrap">1.0</span>
-                </div>
+                </span>
 
        
                 {/* Divider line - logo ends here */}
-                <div className="h-px w-full bg-gradient-to-r from-white/20 to-transparent mt-5 md:mt-6" />
-              </div>
-            </div>
+                <span className="h-px w-full bg-gradient-to-r from-white/20 to-transparent mt-5 md:mt-6" />
+              </span>
+            </h1>
           </StaggerItem>
 
          {/* Subtitle */}

@@ -1,16 +1,14 @@
 import { Linkedin, Twitter, Instagram, Mail, ArrowUpRight } from "lucide-react";
-import { InteractiveGridPattern } from "../ui/interactive-grid-pattern";
+import GridBackdrop from "../ui/GridBackdrop";
 
 export default function Footer() {
   return (
     <footer className="bg-[var(--brand-navy)] border-t border-white/5 pt-20 pb-10 transition-all duration-300 relative overflow-hidden">
       {/* Subtle Digital Infrastructure Background */}
       <div className="absolute inset-0 z-0 opacity-10 pointer-events-none overflow-hidden">
-        <InteractiveGridPattern 
-          width={60} 
-          height={60} 
-          squares={[40, 40]}
-          className="[mask-image:radial-gradient(800px_circle_at_center,white,transparent)]"
+        <GridBackdrop
+          size={60}
+          className="absolute inset-0 h-full w-full [mask-image:radial-gradient(800px_circle_at_center,white,transparent)]"
         />
       </div>
       <div className="container px-6 mx-auto relative z-10">
