@@ -23,6 +23,13 @@ export interface SummitConfig {
 }
 
 export async function getMasterConfig(): Promise<SummitConfig> {
+  const readLocal = async () => {
+    const localData = await readFile(DATA_FILE, 'utf-8');
+    return JSON.parse(localData) as SummitConfig;
+  };
+
+  if (!supabase) return readLocal();
+
   try {
     const { data: dbData } = await supabase
       .from(TABLE_NAME)
@@ -34,8 +41,7 @@ export async function getMasterConfig(): Promise<SummitConfig> {
       return dbData.content as SummitConfig;
     }
 
-    const localData = await readFile(DATA_FILE, 'utf-8');
-    const config = JSON.parse(localData) as SummitConfig;
+    const config = await readLocal();
 
     if (!dbData) {
       await supabase.from(TABLE_NAME).upsert({
@@ -46,7 +52,6 @@ export async function getMasterConfig(): Promise<SummitConfig> {
 
     return config;
   } catch {
-    const localData = await readFile(DATA_FILE, 'utf-8');
-    return JSON.parse(localData) as SummitConfig;
+    return readLocal();
   }
 }

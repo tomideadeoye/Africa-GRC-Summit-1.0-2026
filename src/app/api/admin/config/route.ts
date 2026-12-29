@@ -50,9 +50,13 @@ export async function PUT(request: Request) {
     config[section] = data;
 
     // 3. Persist to Supabase
-    const { error: syncError } = await supabase
-      .from(TABLE_NAME)
-      .upsert({ id: MASTER_CONFIG_ID, content: config });
+    let syncError = null;
+    if (supabase) {
+      const result = await supabase
+        .from(TABLE_NAME)
+        .upsert({ id: MASTER_CONFIG_ID, content: config });
+      syncError = result.error;
+    }
 
     if (syncError) {
       console.error('Supabase Sync Failed:', syncError);
